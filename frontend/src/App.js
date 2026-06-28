@@ -362,12 +362,13 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen text-white flex items-center pl-28 bg-cover bg-center" style={{
-      backgroundImage: "url('./bg2.png')",
+    <div className="min-h-screen text-white flex items-center px-2 lg:pl-28 bg-cover bg-center" style={{
+      backgroundImage: "url('./bg2.webp')",
     }}>
+
       <motion.div
         className="
-    w-full max-w-xl
+    w-full max-w-md
     rounded-3xl
     p-8
     shadow-[0_20px_60px_rgba(65,36,2,0.25)]
@@ -382,11 +383,11 @@ const App = () => {
 
         {!file && !isReceiver && (
           <>
-            <div className="mb-8">
-              <h1 className="text-4xl font-bold" style={{ color: '#412402' }}>
+            <div className="mb-4">
+              <h1 className="text-2xl font-bold" style={{ color: '#412402' }}>
                 Send Files
               </h1>
-              <p className="mt-2" style={{ color: '#854F0B' }}>
+              <p className="mt-2 text-lg" style={{ color: '#854F0B' }}>
                 Share files directly between devices.
               </p>
             </div>
@@ -634,6 +635,52 @@ const App = () => {
           </div>
         )}
       </motion.div>
+      <div className="hidden lg:flex flex-1 pl-6">
+        <div className="max-w-sm">
+          <h1
+            className="text-4xl font-extrabold leading-tight"
+            style={{ color: "#412402" }}
+          >
+            Share Files
+            <br />
+            <span style={{ color: "#0F6E56" }}>
+              Directly Between Devices
+            </span>
+          </h1>
+
+
+
+          <div className="grid  gap-3 mt-5">
+            {[
+              "No File Size Limit",
+              "Blazingly Fast",
+              "End-to-End Encrypted",
+              "No Cloud Upload",
+
+            ].map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-3 text-lg font-medium"
+                style={{ color: "#412402" }}
+              >
+                <div
+                  className="w-8 h-8 rounded-full flex items-center justify-center"
+                  style={{
+                    background: "rgba(29,158,117,0.12)",
+                    border: "1px solid rgba(29,158,117,0.25)",
+                  }}
+                >
+                  ✓
+                </div>
+                {item}
+              </div>
+            ))}
+          </div>
+
+
+
+        </div>
+      </div>
     </div >
   );
 };

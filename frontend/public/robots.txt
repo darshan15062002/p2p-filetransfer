@@ -1,3 +1,10 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+
+# Sitemap
+Sitemap: https://filedrift.app/sitemap.xml
+
+# Disallow development/build artifacts
+Disallow: /static/js/*.map
+Disallow: /static/css/*.map

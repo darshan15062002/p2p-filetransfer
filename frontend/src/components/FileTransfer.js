@@ -242,9 +242,8 @@ const FileTransfer = () => {
     <motion.div
       className="w-full max-w-md rounded-3xl p-8"
       style={{
-        background: '#FDF6E3',
-        border: '1.5px solid #D4A843',
-        boxShadow: '0 20px 60px rgba(65,36,2,0.25)',
+        background: 'var(--color-surface)',
+        border: '1px solid var(--color-border)',
       }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -253,10 +252,10 @@ const FileTransfer = () => {
       {!file && !isReceiver && (
         <>
           <div className="mb-4">
-            <h2 className="text-2xl font-bold" style={{ color: '#412402', fontFamily: 'var(--font-heading)' }}>
+            <h2 className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)', fontFamily: 'var(--font-heading)' }}>
               Send Files
             </h2>
-            <p className="mt-2 text-lg" style={{ color: '#854F0B' }}>
+            <p className="mt-2 text-lg" style={{ color: 'var(--color-text-muted)' }}>
               Share files directly between devices.
             </p>
           </div>
@@ -265,29 +264,29 @@ const FileTransfer = () => {
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className="relative overflow-hidden flex flex-col items-center justify-center rounded-3xl h-72 cursor-pointer transition-all duration-300 border-2 border-dashed"
+            className="relative overflow-hidden flex flex-col items-center justify-center rounded-3xl h-72 cursor-pointer transition-all duration-300 border border-dashed"
             style={{
-              borderColor: isDragActive ? '#1D9E75' : '#D4A843',
-              background: isDragActive ? 'rgba(29,158,117,0.1)' : 'rgba(186,117,23,0.07)',
+              borderColor: isDragActive ? 'var(--color-accent-blue)' : 'var(--color-border)',
+              background: isDragActive ? 'rgba(59, 139, 212, 0.05)' : 'transparent',
             }}
           >
             <input type="file" className="hidden" onChange={handleFileSelect} />
-            <motion.div whileHover={{ scale: 1.05 }} className="relative z-10 flex flex-col items-center">
+            <motion.div whileHover={{ scale: 1.02 }} className="relative z-10 flex flex-col items-center">
               <div
-                className="w-24 h-24 rounded-full flex items-center justify-center mb-5"
+                className="w-20 h-20 rounded-full flex items-center justify-center mb-5"
                 style={{
-                  background: 'rgba(29,158,117,0.12)',
-                  border: '1.5px solid rgba(29,158,117,0.35)',
+                  background: 'rgba(59, 139, 212, 0.06)',
+                  border: '1px solid var(--color-accent-blue-border)',
                 }}
               >
-                <svg className="w-12 h-12" style={{ color: '#0F6E56' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                <svg className="w-10 h-10" style={{ color: 'var(--color-accent-blue)' }} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold" style={{ color: '#412402' }}>
+              <h3 className="text-xl font-semibold" style={{ color: 'var(--color-text-primary)', fontFamily: 'var(--font-heading)' }}>
                 Drop files here
               </h3>
-              <p className="mt-2" style={{ color: '#854F0B' }}>
+              <p className="mt-1 text-sm" style={{ color: 'var(--color-text-muted)' }}>
                 or click to browse
               </p>
             </motion.div>
@@ -298,15 +297,15 @@ const FileTransfer = () => {
       {file && !isReceiver && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-xl font-semibold" style={{ color: '#412402' }}>
+            <h3 className="text-lg font-semibold font-mono text-ellipsis overflow-hidden whitespace-nowrap max-w-[80%]" style={{ color: 'var(--color-text-primary)' }}>
               {truncateFileName(file.name)}
             </h3>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => { setFile(null); setProgress(0); setConnectionStatus('disconnected'); }}
-              className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-              style={{ background: 'rgba(186,117,23,0.12)', border: '1.5px solid #D4A843', color: '#854F0B' }}
+              className="w-9 h-9 rounded-md flex items-center justify-center transition-colors"
+              style={{ background: 'transparent', border: '1px solid var(--color-border)', color: 'var(--color-text-muted)' }}
               aria-label="Reset"
             >
               <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -320,54 +319,53 @@ const FileTransfer = () => {
             <div className="relative group">
               <input
                 type="text"
-                className="w-full rounded-xl px-4 py-3.5 outline-none font-mono text-sm"
-                style={{ background: 'rgba(186,117,23,0.08)', border: '1.5px solid #D4A843', color: '#412402' }}
+                className="w-full rounded-md px-4 py-3.5 outline-none font-mono text-sm"
+                style={{ background: 'var(--color-bg)', border: '1px solid var(--color-border)', color: 'var(--color-text-primary)' }}
                 value={link}
                 readOnly
               />
               <motion.button
                 onClick={() => { navigator.clipboard.writeText(link); alert('Link copied!'); }}
-                className="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 rounded-xl font-semibold text-sm"
-                style={{ background: '#D85A30', color: '#FDF6E3' }}
+                className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 rounded-md font-semibold text-xs btn-primary"
               >
                 Copy Link
               </motion.button>
             </div>
 
             <div className="flex flex-col items-center gap-2">
-              <p className="font-medium" style={{ color: '#854F0B' }}>
+              <p className="text-xs font-mono" style={{ color: 'var(--color-text-muted)' }}>
                 Scan QR Code to Connect
               </p>
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="p-4 rounded-xl shadow-xl"
-                style={{ background: '#fff', border: '1.5px solid #D4A843' }}
+                className="p-3 rounded-md"
+                style={{ background: '#fff', border: '1px solid var(--color-border)' }}
               >
-                <QRCodeCanvas value={link} size={180} />
+                <QRCodeCanvas value={link} size={150} />
               </motion.div>
             </div>
 
-            <div className="rounded-xl p-3" style={{ background: 'rgba(186,117,23,0.1)', border: '1px solid #D4A843' }}>
+            <div className="rounded-md p-3" style={{ background: 'rgba(59, 139, 212, 0.05)', border: '1px solid var(--color-accent-blue-border)' }}>
               {connectionStatus === 'connected' ? (
-                <p className="font-medium flex items-center justify-center gap-2" style={{ color: '#0F6E56' }}>
-                  <span className="w-2.5 h-2.5 rounded-full animate-pulse" style={{ background: '#1D9E75' }} />
+                <p className="font-mono text-xs flex items-center justify-center gap-2" style={{ color: 'var(--color-accent-blue)' }}>
+                  <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--color-accent-blue)' }} />
                   Connected and Ready
                 </p>
               ) : (
-                <p className="flex items-center justify-center gap-2" style={{ color: '#BA7517' }}>
-                  <span className="w-2.5 h-2.5 rounded-full animate-pulse" style={{ background: '#BA7517' }} />
+                <p className="font-mono text-xs flex items-center justify-center gap-2" style={{ color: 'var(--color-text-muted)' }}>
+                  <span className="w-2 h-2 rounded-full" style={{ background: 'var(--color-text-dimmed)' }} />
                   Awaiting Connection...
                 </p>
               )}
             </div>
 
             {progress > 0 && (
-              <div className="space-y-2">
-                <div className="h-2.5 rounded-full overflow-hidden" style={{ background: 'rgba(186,117,23,0.2)' }}>
-                  <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} className="h-full" style={{ background: 'linear-gradient(90deg, #D85A30, #1D9E75)' }} />
+              <div className="space-y-1.5">
+                <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--color-border)' }}>
+                  <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} className="h-full" style={{ background: 'var(--color-accent-amber)' }} />
                 </div>
-                <p className="text-right text-sm font-medium" style={{ color: '#854F0B' }}>
+                <p className="text-right text-xs font-mono font-medium" style={{ color: 'var(--color-accent-amber)' }}>
                   {Math.round(progress)}% Complete
                 </p>
               </div>
@@ -379,15 +377,15 @@ const FileTransfer = () => {
       {isReceiver && (
         <div className="space-y-6">
           <div className="flex items-center relative justify-center">
-            <h3 className="text-2xl font-bold text-center" style={{ color: '#412402' }}>
+            <h3 className="text-xl font-bold text-center" style={{ color: 'var(--color-text-primary)', fontFamily: 'var(--font-heading)' }}>
               Receiving File
             </h3>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => { setFile(null); setProgress(0); setIsReceiver(false); setConnectionStatus('disconnected'); }}
-              className="w-9 h-9 absolute right-3 rounded-full flex items-center justify-center transition-colors"
-              style={{ background: 'rgba(186,117,23,0.12)', border: '1.5px solid #D4A843', color: '#854F0B' }}
+              className="w-9 h-9 absolute right-0 rounded-md flex items-center justify-center transition-colors"
+              style={{ background: 'transparent', border: '1px solid var(--color-border)', color: 'var(--color-text-muted)' }}
               aria-label="Reset"
             >
               <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -399,20 +397,20 @@ const FileTransfer = () => {
 
           {receivedMetadata ? (
             <div className="space-y-6">
-              <div className="rounded-xl p-6 space-y-3" style={{ background: 'rgba(186,117,23,0.08)', border: '1px solid #D4A843' }}>
-                <p style={{ color: '#854F0B' }}>
-                  File: <span className="font-medium" style={{ color: '#412402' }}>{receivedMetadata.name}</span>
+              <div className="rounded-md p-5 space-y-2.5" style={{ background: 'var(--color-bg)', border: '1px solid var(--color-border)' }}>
+                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
+                  File: <span className="font-mono" style={{ color: 'var(--color-text-primary)' }}>{receivedMetadata.name}</span>
                 </p>
-                <p style={{ color: '#854F0B' }}>
-                  Size: <span className="font-medium" style={{ color: '#412402' }}>{(receivedMetadata.size / (1024 * 1024)).toFixed(2)} MB</span>
+                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
+                  Size: <span className="font-mono" style={{ color: 'var(--color-text-primary)' }}>{(receivedMetadata.size / (1024 * 1024)).toFixed(2)} MB</span>
                 </p>
               </div>
               {progress > 0 && (
-                <div className="space-y-2">
-                  <div className="h-2.5 rounded-full overflow-hidden" style={{ background: 'rgba(186,117,23,0.2)' }}>
-                    <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} className="h-full" style={{ background: 'linear-gradient(90deg, #1D9E75, #0F6E56)' }} />
+                <div className="space-y-1.5">
+                  <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--color-border)' }}>
+                    <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} className="h-full" style={{ background: 'var(--color-accent-amber)' }} />
                   </div>
-                  <p className="text-right text-sm font-medium" style={{ color: '#854F0B' }}>
+                  <p className="text-right text-xs font-mono font-medium" style={{ color: 'var(--color-accent-amber)' }}>
                     {Math.round(progress)}% Complete
                   </p>
                 </div>
@@ -420,8 +418,8 @@ const FileTransfer = () => {
             </div>
           ) : (
             <div className="text-center py-12">
-              <div className="w-12 h-12 rounded-full animate-spin mx-auto mb-4" style={{ border: '3px solid rgba(186,117,23,0.25)', borderTopColor: '#D85A30' }} />
-              <p className="font-medium" style={{ color: '#854F0B' }}>
+              <div className="w-10 h-10 rounded-full animate-spin mx-auto mb-4" style={{ border: '2px solid var(--color-border)', borderTopColor: 'var(--color-accent-blue)' }} />
+              <p className="font-mono text-sm" style={{ color: 'var(--color-text-muted)' }}>
                 Waiting for sender to connect...
               </p>
             </div>

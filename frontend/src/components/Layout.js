@@ -83,45 +83,39 @@ const Layout = ({ children }) => {
   const isActive = (path) => location.pathname === path || location.pathname.startsWith(path + '/');
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--color-parchment)' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: 'var(--color-bg)' }}>
       {/* ─── Navbar ─── */}
       <nav
         className="sticky top-0 z-50"
         style={{
-          background: 'rgba(253, 246, 227, 0.92)',
+          background: 'rgba(20, 23, 26, 0.92)',
           backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid var(--color-gold-border)',
+          borderBottom: '1px solid var(--color-border)',
         }}
       >
         <div className="container flex items-center justify-between" style={{ height: '72px' }}>
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 no-underline" style={{ textDecoration: 'none' }}>
-            {/* <div
-              className="flex items-center justify-center"
+          <Link to="/" className="flex items-center  justify-center gap-2 no-underline" style={{ textDecoration: 'none' }}>
+            <img
+              src="/filedriftlogo.webp"
+              alt="FileDrift logo"
               style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: 'var(--radius-md)',
-                background: 'linear-gradient(135deg, var(--color-forest), var(--color-forest-dark))',
-                boxShadow: '0 2px 8px rgba(29,158,117,0.3)',
+                width: "200px",
+                height: "60px",
+                objectFit: "cover",
               }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-            </div> */}
-            <img src='logo.webp' width="32" height="32" />
-            <span
+            />
+            {/* <span
               style={{
                 fontFamily: 'var(--font-heading)',
                 fontSize: '1.35rem',
                 fontWeight: '700',
-                color: 'var(--color-bark)',
+                color: 'var(--color-text-primary)',
                 letterSpacing: '-0.02em',
               }}
             >
               FileDrift
-            </span>
+            </span> */}
           </Link>
 
           {/* Desktop Nav */}
@@ -141,8 +135,8 @@ const Layout = ({ children }) => {
                     borderRadius: 'var(--radius-sm)',
                     fontSize: '0.9rem',
                     fontWeight: '500',
-                    color: isActive(link.path) ? 'var(--color-forest-dark)' : 'var(--color-bark-light)',
-                    background: isActive(link.path) ? 'var(--color-forest-light)' : 'transparent',
+                    color: isActive(link.path) ? 'var(--color-accent-blue)' : 'var(--color-text-muted)',
+                    background: isActive(link.path) ? 'rgba(59, 139, 212, 0.08)' : 'transparent',
                     transition: 'all var(--transition-fast)',
                     textDecoration: 'none',
                   }}
@@ -168,10 +162,10 @@ const Layout = ({ children }) => {
                       left: '0',
                       minWidth: '220px',
                       padding: '0.5rem',
-                      background: 'white',
-                      border: '1.5px solid var(--color-gold-border)',
-                      borderRadius: 'var(--radius-md)',
-                      boxShadow: 'var(--shadow-md)',
+                      background: 'var(--color-surface)',
+                      border: '1px solid var(--color-border)',
+                      borderRadius: 'var(--radius-sm)',
+                      boxShadow: '0 4px 20px rgba(0, 0, 0, 0.2)',
                       zIndex: 50,
                     }}
                   >
@@ -185,13 +179,13 @@ const Layout = ({ children }) => {
                           borderRadius: 'var(--radius-sm)',
                           fontSize: '0.9rem',
                           fontWeight: '500',
-                          color: isActive(child.path) ? 'var(--color-forest-dark)' : 'var(--color-bark-light)',
-                          background: isActive(child.path) ? 'var(--color-forest-light)' : 'transparent',
+                          color: isActive(child.path) ? 'var(--color-accent-blue)' : 'var(--color-text-muted)',
+                          background: isActive(child.path) ? 'rgba(59, 139, 212, 0.08)' : 'transparent',
                           transition: 'all var(--transition-fast)',
                           textDecoration: 'none',
                         }}
                         onMouseEnter={(e) => {
-                          if (!isActive(child.path)) e.currentTarget.style.background = 'var(--color-gold-light)';
+                          if (!isActive(child.path)) e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
                         }}
                         onMouseLeave={(e) => {
                           if (!isActive(child.path)) e.currentTarget.style.background = 'transparent';
@@ -218,10 +212,10 @@ const Layout = ({ children }) => {
                 width: '40px',
                 height: '40px',
                 borderRadius: 'var(--radius-sm)',
-                border: '1.5px solid var(--color-gold-border)',
-                background: 'white',
+                border: '1px solid var(--color-border)',
+                background: 'var(--color-surface)',
                 cursor: 'pointer',
-                color: 'var(--color-bark)',
+                color: 'var(--color-text-primary)',
               }}
               aria-label="Toggle menu"
             >
@@ -251,8 +245,8 @@ const Layout = ({ children }) => {
               transition={{ duration: 0.2 }}
               className="lg:hidden overflow-hidden"
               style={{
-                borderTop: '1px solid var(--color-gold-border)',
-                background: 'white',
+                borderTop: '1px solid var(--color-border)',
+                background: 'var(--color-surface)',
               }}
             >
               <div style={{ padding: '1rem 1.5rem' }}>
@@ -266,8 +260,8 @@ const Layout = ({ children }) => {
                         padding: '0.75rem 0',
                         fontSize: '1rem',
                         fontWeight: '500',
-                        color: isActive(link.path) ? 'var(--color-forest-dark)' : 'var(--color-bark)',
-                        borderBottom: '1px solid var(--color-gold-border)',
+                        color: isActive(link.path) ? 'var(--color-accent-blue)' : 'var(--color-text-primary)',
+                        borderBottom: '1px solid var(--color-border)',
                         textDecoration: 'none',
                       }}
                     >
@@ -284,7 +278,7 @@ const Layout = ({ children }) => {
                             style={{
                               padding: '0.5rem 0',
                               fontSize: '0.9rem',
-                              color: 'var(--color-bark-light)',
+                              color: 'var(--color-text-muted)',
                               textDecoration: 'none',
                             }}
                           >
@@ -317,10 +311,11 @@ const Layout = ({ children }) => {
       {/* ─── Footer ─── */}
       <footer
         style={{
-          background: 'var(--color-bark)',
-          color: 'var(--color-parchment)',
+          background: 'var(--color-surface)',
+          color: 'var(--color-text-muted)',
           paddingTop: '4rem',
           paddingBottom: '2rem',
+          borderTop: '1px solid var(--color-border)',
         }}
       >
         <div className="container">
@@ -335,31 +330,27 @@ const Layout = ({ children }) => {
             {/* Brand Column */}
             <div style={{ gridColumn: 'span 1' }}>
               <Link to="/" className="flex items-center gap-2 no-underline" style={{ textDecoration: 'none', marginBottom: '1rem', display: 'inline-flex' }}>
-                <div
-                  className="flex items-center justify-center"
+                <img
+                  src="/filedriftlogo.webp"
+                  alt="FileDrift logo"
                   style={{
-                    width: '32px',
-                    height: '32px',
-                    borderRadius: 'var(--radius-sm)',
-                    background: 'linear-gradient(135deg, var(--color-forest), var(--color-forest-dark))',
+                    width: "200px",
+                    height: "60px",
+                    objectFit: "cover",
                   }}
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                  </svg>
-                </div>
-                <span
+                />
+                {/* <span
                   style={{
                     fontFamily: 'var(--font-heading)',
                     fontSize: '1.2rem',
                     fontWeight: '700',
-                    color: 'var(--color-parchment)',
+                    color: 'var(--color-text-primary)',
                   }}
                 >
                   FileDrift
-                </span>
+                </span> */}
               </Link>
-              <p style={{ fontSize: '0.85rem', color: 'rgba(253,246,227,0.6)', lineHeight: '1.6', maxWidth: '220px' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: '1.6', maxWidth: '220px' }}>
                 Browser-to-browser file sharing. No upload, no cloud, no limits. Powered by WebRTC.
               </p>
               {/* Trust badge */}
@@ -368,13 +359,13 @@ const Layout = ({ children }) => {
                 className="inline-flex items-center gap-1.5 no-underline"
                 style={{
                   marginTop: '1rem',
-                  padding: '0.4rem 0.75rem',
-                  background: 'rgba(29,158,117,0.15)',
-                  border: '1px solid rgba(29,158,117,0.25)',
-                  borderRadius: 'var(--radius-full)',
+                  padding: '0.35rem 0.75rem',
+                  background: 'rgba(59, 139, 212, 0.1)',
+                  border: '1px solid var(--color-accent-blue-border)',
+                  borderRadius: 'var(--radius-sm)',
                   fontSize: '0.75rem',
-                  fontWeight: '600',
-                  color: 'var(--color-forest)',
+                  fontWeight: '500',
+                  color: 'var(--color-accent-blue)',
                   textDecoration: 'none',
                 }}
               >
@@ -390,12 +381,12 @@ const Layout = ({ children }) => {
               <div key={section.title}>
                 <h4
                   style={{
-                    fontFamily: 'var(--font-body)',
+                    fontFamily: 'var(--font-heading)',
                     fontSize: '0.8rem',
                     fontWeight: '700',
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
-                    color: 'var(--color-gold)',
+                    color: 'var(--color-text-primary)',
                     marginBottom: '1rem',
                   }}
                 >
@@ -409,12 +400,12 @@ const Layout = ({ children }) => {
                         className="no-underline"
                         style={{
                           fontSize: '0.87rem',
-                          color: 'rgba(253,246,227,0.65)',
+                          color: 'var(--color-text-muted)',
                           transition: 'color var(--transition-fast)',
                           textDecoration: 'none',
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-forest)'}
-                        onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(253,246,227,0.65)'}
+                        onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent-blue)'}
+                        onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-muted)'}
                       >
                         {link.label}
                       </Link>
@@ -430,28 +421,28 @@ const Layout = ({ children }) => {
             className="flex flex-wrap items-center justify-between gap-4"
             style={{
               paddingTop: '2rem',
-              borderTop: '1px solid rgba(253,246,227,0.1)',
+              borderTop: '1px solid var(--color-border)',
             }}
           >
-            <p style={{ fontSize: '0.8rem', color: 'rgba(253,246,227,0.4)', margin: 0 }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--color-text-dimmed)', margin: 0 }}>
               © {new Date().getFullYear()} FileDrift. Files never touch our servers.
             </p>
             <div className="flex items-center gap-4">
               <Link
                 to="/security"
                 className="no-underline"
-                style={{ fontSize: '0.8rem', color: 'rgba(253,246,227,0.4)', textDecoration: 'none' }}
-                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-forest)'}
-                onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(253,246,227,0.4)'}
+                style={{ fontSize: '0.8rem', color: 'var(--color-text-dimmed)', textDecoration: 'none' }}
+                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent-blue)'}
+                onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-dimmed)'}
               >
                 Security
               </Link>
               <Link
                 to="/faq"
                 className="no-underline"
-                style={{ fontSize: '0.8rem', color: 'rgba(253,246,227,0.4)', textDecoration: 'none' }}
-                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-forest)'}
-                onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(253,246,227,0.4)'}
+                style={{ fontSize: '0.8rem', color: 'var(--color-text-dimmed)', textDecoration: 'none' }}
+                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent-blue)'}
+                onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-dimmed)'}
               >
                 FAQ
               </Link>

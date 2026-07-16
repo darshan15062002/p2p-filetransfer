@@ -2,8 +2,8 @@ import React from 'react';
 
 const ComparisonTable = ({ headers, rows, highlightCol = 1 }) => {
   return (
-    <div style={{ overflowX: 'auto', borderRadius: 'var(--radius-lg)' }}>
-      <table className="comparison-table">
+    <div style={{ overflowX: 'auto', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
+      <table className="comparison-table" style={{ border: 'none' }}>
         <thead>
           <tr>
             {headers.map((header, i) => (

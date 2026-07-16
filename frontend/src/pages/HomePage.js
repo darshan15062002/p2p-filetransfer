@@ -6,10 +6,10 @@ import FileTransfer from '../components/FileTransfer';
 import FAQAccordion from '../components/FAQAccordion';
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 20 },
   visible: (i = 0) => ({
     opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+    transition: { delay: i * 0.08, duration: 0.5, ease: [0.25, 1, 0.5, 1] }
   }),
 };
 
@@ -46,34 +46,40 @@ const schema = {
 
 const steps = [
   {
-    num: '1',
     title: 'Select your file',
     desc: 'Drag and drop or browse to choose any file — any type, any size. No upload to a server.',
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14,2 14,8 20,8" />
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        {/* Node A preparing connection */}
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="12" r="3" />
+        <path d="M9 12h3" strokeDasharray="3 3" />
+        <path d="M6 9a6 6 0 0 1 6-6" strokeDasharray="3 3" />
       </svg>
     ),
   },
   {
-    num: '2',
     title: 'Share the link',
     desc: 'Copy the unique link or scan the QR code. Send it via text, email, or any messaging app.',
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        {/* Signal wave propagating */}
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 5a7 7 0 0 1 7 7" />
+        <path d="M12 8a4 4 0 0 1 4 4" />
       </svg>
     ),
   },
   {
-    num: '3',
     title: 'Transfer instantly',
     desc: 'The recipient opens the link. Files flow directly between browsers — encrypted, fast, private.',
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        {/* Direct connection path */}
+        <circle cx="5" cy="12" r="3" />
+        <circle cx="19" cy="12" r="3" />
+        <path d="M8 12h8" />
+        <polygon points="13 9 16 12 13 15" fill="none" />
       </svg>
     ),
   },
@@ -84,7 +90,7 @@ const trustItems = [
   { icon: '∞', label: 'No File Size Limit' },
   { icon: '⚡', label: 'No Account Required' },
   { icon: '🚫', label: 'No Cloud Storage' },
-  { icon: '💚', label: 'Open Source' },
+  { icon: '💻', label: 'Open Source' },
 ];
 
 const HomePage = () => {
@@ -98,8 +104,26 @@ const HomePage = () => {
       />
 
       {/* ═══ Hero Section ═══ */}
-      <section className="section" style={{ paddingTop: '1rem', paddingBottom: '4rem' }}>
-        <div className="container">
+      <section className="section relative overflow-hidden" style={{ paddingTop: '2.5rem', paddingBottom: '5rem' }}>
+        {/* Signature Hero Element (subtle animated connection line) */}
+        <div className="absolute inset-0 pointer-events-none hidden lg:block" style={{ zIndex: 0 }}>
+          <svg className="w-full h-full" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="300" r="6" stroke="var(--color-accent-blue)" strokeWidth="1.5" opacity="0.4" />
+            <circle cx="1050" cy="300" r="6" stroke="var(--color-accent-blue)" strokeWidth="1.5" opacity="0.4" />
+            <path
+              d="M 156 300 H 1044"
+              className="hero-signal-path"
+              stroke="var(--color-accent-blue)"
+              strokeWidth="1.5"
+              opacity="0.2"
+            />
+            {/* Ambient pulse glow */}
+            <circle cx="150" cy="300" r="12" stroke="var(--color-accent-blue)" strokeWidth="1" opacity="0.1" />
+            <circle cx="1050" cy="300" r="12" stroke="var(--color-accent-blue)" strokeWidth="1" opacity="0.1" />
+          </svg>
+        </div>
+
+        <div className="container relative" style={{ zIndex: 1 }}>
           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
             {/* Left: Content */}
             <motion.div
@@ -107,20 +131,19 @@ const HomePage = () => {
               initial="hidden"
               animate="visible"
             >
-
               <motion.h1 variants={fadeInUp} custom={1} style={{ marginBottom: '1.25rem' }}>
                 Send files directly, browser to browser —{' '}
                 <span className="gradient-text">no upload required</span>
               </motion.h1>
 
-              <motion.p variants={fadeInUp} custom={2} style={{ fontSize: '1.15rem', marginBottom: '2rem', maxWidth: '550px', margin: '0 0 2rem', lineHeight: '1.8' }}>
+              <motion.p variants={fadeInUp} custom={2} style={{ fontSize: '1.1rem', marginBottom: '2rem', maxWidth: '550px', margin: '0 0 2rem', lineHeight: '1.7', color: 'var(--color-text-muted)' }}>
                 FileDrift transfers files directly between devices using WebRTC. Nothing touches a server, so there's no size limit and no wait for uploads to finish. End-to-end encrypted, completely free, no signup needed.
               </motion.p>
 
               <motion.div variants={fadeInUp} custom={3} className="flex flex-wrap gap-3 justify-center lg:justify-start">
                 <a href="#transfer" className="btn btn-primary btn-lg" style={{ textDecoration: 'none' }}>
                   Send Files Now
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12,5 19,12 12,19" />
                   </svg>
@@ -134,10 +157,10 @@ const HomePage = () => {
             {/* Right: File Transfer Widget */}
             <motion.div
               id="transfer"
-              className="flex-shrink-0 w-full lg:w-2/5"
-              initial={{ opacity: 0, scale: 0.95 }}
+              className="flex-shrink-0 w-full lg:w-[42%]"
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
             >
               <FileTransfer />
             </motion.div>
@@ -146,54 +169,51 @@ const HomePage = () => {
       </section>
 
       {/* ═══ Trust Bar ═══ */}
-      <section className="section-sm" style={{ paddingTop: 0 }}>
+      <section className="section-sm" style={{ paddingTop: 0, paddingBottom: '4rem' }}>
         <div className="container">
           <motion.div
             className="trust-bar"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
           >
             {trustItems.map((item) => (
               <div key={item.label} className="trust-item">
-                <span style={{ fontSize: '1.1rem' }}>{item.icon}</span>
-                {item.label}
+                <span style={{ fontSize: '1rem', color: 'var(--color-accent-blue)' }}>{item.icon}</span>
+                <span style={{ color: 'var(--color-text-primary)' }}>{item.label}</span>
               </div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* ═══ How It Works (3 Steps) ═══ */}
-      <section className="section" style={{ background: 'white' }}>
+      {/* ═══ How It Works (3 Steps, No numbers) ═══ */}
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container">
           <div className="text-center" style={{ marginBottom: '3rem' }}>
-            <span className="section-label">Simple & Fast</span>
+            <span className="section-label">Direct Connection</span>
             <h2 className="section-title">How FileDrift works</h2>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>
-              Three steps. No accounts, no uploads, no waiting.
+              Files travel directly from browser to browser.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {steps.map((step, i) => (
               <motion.div
-                key={step.num}
+                key={step.title}
                 className="card text-center"
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.5 }}
+                transition={{ delay: i * 0.1, duration: 0.4 }}
               >
-                <div className="step-number" style={{ margin: '0 auto 1.25rem' }}>
-                  {step.num}
-                </div>
-                <div style={{ color: 'var(--color-forest-dark)', marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}>
+                <div style={{ color: 'var(--color-accent-blue)', marginBottom: '1.25rem', display: 'flex', justifyContent: 'center' }}>
                   {step.icon}
                 </div>
-                <h3 style={{ marginBottom: '0.5rem', fontSize: '1.2rem' }}>{step.title}</h3>
-                <p style={{ fontSize: '0.95rem' }}>{step.desc}</p>
+                <h3 style={{ marginBottom: '0.5rem', fontSize: '1.15rem', color: 'var(--color-text-primary)' }}>{step.title}</h3>
+                <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: '1.6' }}>{step.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -211,80 +231,80 @@ const HomePage = () => {
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
             >
-              <span className="section-label">Speed Advantage</span>
+              <span className="section-label">Signal Speed</span>
               <h2 className="section-title">Why peer-to-peer is faster</h2>
-              <p style={{ marginBottom: '1.5rem' }}>
+              <p style={{ marginBottom: '1.5rem', color: 'var(--color-text-muted)' }}>
                 Cloud services like WeTransfer upload your file to a server, then the recipient downloads it — doubling the transfer time. FileDrift skips the server entirely.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {/* Cloud path */}
                 <div className="card-flat">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                    <span className="badge badge-ember">Cloud Upload</span>
-                    <span style={{ fontSize: '0.85rem', color: 'var(--color-bark-light)' }}>WeTransfer, Google Drive</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                    <span className="badge" style={{ background: 'transparent', borderColor: 'var(--color-border)', color: 'var(--color-text-dimmed)' }}>Cloud Path</span>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--color-text-dimmed)', fontFamily: 'var(--font-mono)' }}>Upload + Download</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--color-bark-light)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
                     <span>You</span>
-                    <span style={{ color: 'var(--color-ember)' }}>→ upload →</span>
-                    <span style={{ fontWeight: 600 }}>Server</span>
-                    <span style={{ color: 'var(--color-ember)' }}>→ download →</span>
+                    <span style={{ color: 'var(--color-text-dimmed)' }}>→</span>
+                    <span style={{ color: 'var(--color-text-dimmed)' }}>Server</span>
+                    <span style={{ color: 'var(--color-text-dimmed)' }}>→</span>
                     <span>Them</span>
                   </div>
-                  <p style={{ fontSize: '0.8rem', marginTop: '0.5rem', color: 'var(--color-ember)' }}>
-                    ⏱ 2x transfer time + server processing
+                  <p style={{ fontSize: '0.75rem', marginTop: '0.5rem', color: 'var(--color-text-dimmed)', fontFamily: 'var(--font-mono)' }}>
+                    ⏱ 2x transfer latency
                   </p>
                 </div>
 
                 {/* P2P path */}
-                <div className="card-flat" style={{ borderColor: 'var(--color-forest-border)', background: 'var(--color-forest-light)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                    <span className="badge badge-forest">P2P Direct</span>
-                    <span style={{ fontSize: '0.85rem', color: 'var(--color-bark-light)' }}>FileDrift</span>
+                <div className="card-flat" style={{ borderColor: 'var(--color-accent-blue-border)', background: 'rgba(59, 139, 212, 0.02)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                    <span className="badge" style={{ background: 'rgba(59, 139, 212, 0.1)', borderColor: 'var(--color-accent-blue-border)', color: 'var(--color-accent-blue)' }}>P2P Direct</span>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--color-accent-blue)', fontFamily: 'var(--font-mono)' }}>Device-to-Device</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--color-bark-light)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: 'var(--color-text-primary)' }}>
                     <span>You</span>
-                    <span style={{ color: 'var(--color-forest)', fontWeight: 600 }}>→ direct →</span>
+                    <span style={{ color: 'var(--color-accent-blue)', fontWeight: 600 }}>→ encrypted signal →</span>
                     <span>Them</span>
                   </div>
-                  <p style={{ fontSize: '0.8rem', marginTop: '0.5rem', color: 'var(--color-forest-dark)' }}>
-                    ⚡ 1x transfer time, LAN speed on same network
+                  <p style={{ fontSize: '0.75rem', marginTop: '0.5rem', color: 'var(--color-accent-blue)', fontFamily: 'var(--font-mono)' }}>
+                    ⚡ 1x transfer latency (Max LAN speed locally)
                   </p>
                 </div>
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
             >
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { value: '0', unit: 'bytes', label: 'Stored on servers', color: 'var(--color-forest)' },
-                  { value: '∞', unit: '', label: 'File size limit', color: 'var(--color-ember)' },
-                  { value: '100+', unit: 'Mbps', label: 'LAN transfer speed', color: 'var(--color-blue)' },
-                  { value: '5s', unit: '', label: 'Setup time', color: 'var(--color-amber)' },
+                  { value: '0', unit: ' bytes', label: 'Stored on servers' },
+                  { value: 'Unlimited', unit: '', label: 'File size limit' },
+                  { value: '100+', unit: ' Mbps', label: 'LAN transfer speed' },
+                  { value: 'Near-0', unit: '', label: 'Queue delay' },
                 ].map((stat, i) => (
                   <motion.div
                     key={stat.label}
                     className="card text-center"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.4 }}
+                    transition={{ delay: i * 0.08, duration: 0.4 }}
                   >
-                    <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', fontWeight: 700, color: stat.color }}>
+                    <div className="font-mono" style={{ fontSize: '1.75rem', fontWeight: 600, color: 'var(--color-accent-blue)' }}>
                       {stat.value}
-                      <span style={{ fontSize: '0.9rem', fontWeight: 500 }}>{stat.unit}</span>
+                      <span style={{ fontSize: '0.8rem', fontWeight: 500 }}>{stat.unit}</span>
                     </div>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--color-bark-light)', marginTop: '0.25rem' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '0.25rem' }}>
                       {stat.label}
                     </div>
                   </motion.div>
@@ -296,7 +316,7 @@ const HomePage = () => {
       </section>
 
       {/* ═══ Comparisons Teaser ═══ */}
-      <section className="section" style={{ background: 'white' }}>
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container">
           <div className="text-center" style={{ marginBottom: '3rem' }}>
             <span className="section-label">Comparisons</span>
@@ -304,22 +324,21 @@ const HomePage = () => {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: 'WeTransfer', path: '/vs/wetransfer', tagline: '2GB limit vs unlimited', icon: '📦' },
-              { name: 'Google Drive', path: '/vs/google-drive', tagline: 'No Google account needed', icon: '☁️' },
-              { name: 'Send Anywhere', path: '/vs/send-anywhere', tagline: 'No app install required', icon: '📲' },
+              { name: 'WeTransfer', path: '/vs/wetransfer', tagline: '2GB limit vs unlimited' },
+              { name: 'Google Drive', path: '/vs/google-drive', tagline: 'No Google account needed' },
+              { name: 'Send Anywhere', path: '/vs/send-anywhere', tagline: 'No app install required' },
             ].map((comp, i) => (
               <motion.div
                 key={comp.name}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.08 }}
               >
                 <Link to={comp.path} className="card block" style={{ textDecoration: 'none', textAlign: 'center' }}>
-                  <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>{comp.icon}</div>
-                  <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>FileDrift vs {comp.name}</h3>
-                  <p style={{ fontSize: '0.9rem' }}>{comp.tagline}</p>
-                  <span style={{ color: 'var(--color-forest)', fontWeight: 600, fontSize: '0.9rem', marginTop: '0.75rem', display: 'inline-block' }}>
+                  <h3 style={{ fontSize: '1.1rem', marginBottom: '0.4rem', color: 'var(--color-text-primary)' }}>FileDrift vs {comp.name}</h3>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{comp.tagline}</p>
+                  <span style={{ color: 'var(--color-accent-blue)', fontWeight: 600, fontSize: '0.85rem', marginTop: '0.75rem', display: 'inline-block' }}>
                     Compare →
                   </span>
                 </Link>
@@ -333,7 +352,7 @@ const HomePage = () => {
       <section className="section">
         <div className="container-narrow">
           <div className="text-center" style={{ marginBottom: '2.5rem' }}>
-            <span className="section-label">Questions</span>
+            <span className="section-label">FAQ</span>
             <h2 className="section-title">Frequently asked questions</h2>
           </div>
           <FAQAccordion items={homeFAQs} />
@@ -346,24 +365,24 @@ const HomePage = () => {
       </section>
 
       {/* ═══ CTA Section ═══ */}
-      <section className="section" style={{ background: 'var(--color-bark)', color: 'var(--color-parchment)' }}>
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}>
         <div className="container text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 style={{ color: 'var(--color-parchment)', marginBottom: '1rem' }}>
+            <h2 style={{ color: 'var(--color-text-primary)', marginBottom: '0.75rem' }}>
               Ready to send files the fast way?
             </h2>
-            <p style={{ color: 'rgba(253,246,227,0.7)', maxWidth: '500px', margin: '0 auto 2rem', fontSize: '1.1rem' }}>
+            <p style={{ color: 'var(--color-text-muted)', maxWidth: '500px', margin: '0 auto 1.75rem', fontSize: '1rem' }}>
               No signup. No upload. No limits. Just open and share.
             </p>
             <a href="#transfer" className="btn btn-primary btn-lg" style={{ textDecoration: 'none' }}
               onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             >
               Start Transferring Files
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12,5 19,12 12,19" />
               </svg>

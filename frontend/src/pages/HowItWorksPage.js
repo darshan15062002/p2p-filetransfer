@@ -41,10 +41,10 @@ const schema = {
 };
 
 const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 15 },
   visible: (i = 0) => ({
     opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.5 }
+    transition: { delay: i * 0.08, duration: 0.4 }
   }),
 };
 
@@ -62,13 +62,13 @@ const HowItWorksPage = () => {
       <section className="section" style={{ paddingBottom: '3rem' }}>
         <div className="container-narrow text-center">
           <motion.div initial="hidden" animate="visible">
-            <motion.span variants={fadeIn} custom={0} className="badge badge-forest" style={{ marginBottom: '1.25rem', display: 'inline-flex' }}>
+            <motion.span variants={fadeIn} custom={0} className="badge" style={{ marginBottom: '1.25rem', display: 'inline-flex' }}>
               Technology
             </motion.span>
             <motion.h1 variants={fadeIn} custom={1}>
               How peer-to-peer file transfer works
             </motion.h1>
-            <motion.p variants={fadeIn} custom={2} style={{ fontSize: '1.15rem', margin: '1rem auto 0', maxWidth: '600px' }}>
+            <motion.p variants={fadeIn} custom={2} style={{ fontSize: '1.1rem', margin: '1rem auto 0', maxWidth: '600px', color: 'var(--color-text-muted)' }}>
               FileDrift uses WebRTC to transfer files directly between browsers. No cloud upload, no server storage — just a direct, encrypted connection between your device and the recipient's.
             </motion.p>
           </motion.div>
@@ -76,14 +76,14 @@ const HowItWorksPage = () => {
       </section>
 
       {/* ═══ Section 1: What is P2P? ═══ */}
-      <section className="section-sm" style={{ background: 'white' }}>
+      <section className="section-sm" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 style={{ marginBottom: '1rem' }}>What is peer-to-peer file sharing?</h2>
-            <p style={{ fontSize: '1.05rem', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-              <strong>Peer-to-peer (P2P) file sharing is a method of transferring files directly between two devices without routing through a central server.</strong> Instead of uploading your file to a company's cloud storage and having the recipient download it, the file goes straight from your device to theirs.
+          <motion.div initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 style={{ marginBottom: '1rem', color: 'var(--color-text-primary)' }}>What is peer-to-peer file sharing?</h2>
+            <p style={{ fontSize: '1rem', lineHeight: 1.7, marginBottom: '1.25rem', color: 'var(--color-text-muted)' }}>
+              <strong style={{ color: 'var(--color-text-primary)' }}>Peer-to-peer (P2P) file sharing is a method of transferring files directly between two devices without routing through a central server.</strong> Instead of uploading your file to a company's cloud storage and having the recipient download it, the file goes straight from your device to theirs.
             </p>
-            <p style={{ lineHeight: 1.8 }}>
+            <p style={{ lineHeight: 1.7, color: 'var(--color-text-muted)' }}>
               Think of it like handing someone a USB drive versus mailing a package through the post office. P2P is the digital equivalent of handing it directly — no middleman, no delay, no storage.
             </p>
           </motion.div>
@@ -94,80 +94,80 @@ const HowItWorksPage = () => {
       <section className="section">
         <div className="container">
           <div className="text-center" style={{ marginBottom: '2.5rem' }}>
-            <h2>How WebRTC enables browser-to-browser transfer</h2>
-            <p style={{ margin: '0.75rem auto 0', maxWidth: '600px' }}>
+            <h2 style={{ color: 'var(--color-text-primary)' }}>How WebRTC enables browser-to-browser transfer</h2>
+            <p style={{ margin: '0.75rem auto 0', maxWidth: '600px', color: 'var(--color-text-muted)' }}>
               WebRTC (Web Real-Time Communication) is a browser technology that creates direct connections between devices. Here's how FileDrift uses it:
             </p>
           </div>
 
           <motion.div
             className="diagram-container"
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
           >
             <div className="grid md:grid-cols-5 gap-4 items-center">
               {/* Sender */}
               <div className="diagram-node">
                 <div className="diagram-node-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <rect x="2" y="3" width="20" height="14" rx="2" />
                     <line x1="8" y1="21" x2="16" y2="21" />
                     <line x1="12" y1="17" x2="12" y2="21" />
                   </svg>
                 </div>
-                <span style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-bark)' }}>Your Browser</span>
-                <span style={{ fontSize: '0.75rem', color: 'var(--color-bark-light)' }}>Sender</span>
+                <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--color-text-primary)' }}>Your Browser</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Sender</span>
               </div>
 
               {/* Arrow 1 */}
-              <div className="diagram-arrow flex-col" style={{ fontSize: '0.75rem', color: 'var(--color-amber)' }}>
-                <span style={{ fontSize: '1.2rem' }}>→</span>
+              <div className="diagram-arrow flex-col font-mono" style={{ fontSize: '0.7rem', color: 'var(--color-text-dimmed)' }}>
+                <span style={{ fontSize: '1rem' }}>→</span>
                 <span>Signal</span>
               </div>
 
               {/* Signaling Server */}
-              <div className="diagram-node" style={{ borderColor: 'var(--color-gold)', background: 'var(--color-gold-light)' }}>
-                <div className="diagram-node-icon" style={{ background: 'rgba(186,117,23,0.12)', borderColor: 'rgba(186,117,23,0.25)', color: 'var(--color-amber)' }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <div className="diagram-node" style={{ borderColor: 'var(--color-border)', background: 'var(--color-bg)' }}>
+                <div className="diagram-node-icon" style={{ background: 'rgba(59, 139, 212, 0.05)', borderColor: 'var(--color-accent-blue-border)', color: 'var(--color-accent-blue)' }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <rect x="2" y="2" width="20" height="8" rx="2" />
                     <rect x="2" y="14" width="20" height="8" rx="2" />
                     <circle cx="6" cy="6" r="1" fill="currentColor" />
                     <circle cx="6" cy="18" r="1" fill="currentColor" />
                   </svg>
                 </div>
-                <span style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-bark)' }}>Signaling Server</span>
-                <span style={{ fontSize: '0.7rem', color: 'var(--color-amber)', fontWeight: 600 }}>Only connection metadata</span>
-                <span style={{ fontSize: '0.7rem', color: 'var(--color-bark-light)' }}>Never sees your files</span>
+                <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--color-text-primary)' }}>Signaling Server</span>
+                <span style={{ fontSize: '0.7rem', color: 'var(--color-accent-blue)', fontWeight: 500 }}>Only metadata</span>
+                <span style={{ fontSize: '0.7rem', color: 'var(--color-text-dimmed)' }}>Never sees files</span>
               </div>
 
               {/* Arrow 2 */}
-              <div className="diagram-arrow flex-col" style={{ fontSize: '0.75rem', color: 'var(--color-amber)' }}>
-                <span style={{ fontSize: '1.2rem' }}>→</span>
+              <div className="diagram-arrow flex-col font-mono" style={{ fontSize: '0.7rem', color: 'var(--color-text-dimmed)' }}>
+                <span style={{ fontSize: '1rem' }}>→</span>
                 <span>Signal</span>
               </div>
 
               {/* Receiver */}
               <div className="diagram-node">
                 <div className="diagram-node-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <rect x="5" y="2" width="14" height="20" rx="2" />
                     <circle cx="12" cy="18" r="1" fill="currentColor" />
                   </svg>
                 </div>
-                <span style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-bark)' }}>Their Browser</span>
-                <span style={{ fontSize: '0.75rem', color: 'var(--color-bark-light)' }}>Receiver</span>
+                <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--color-text-primary)' }}>Their Browser</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Receiver</span>
               </div>
             </div>
 
             {/* Direct P2P line */}
-            <div style={{ textAlign: 'center', marginTop: '2rem', padding: '1rem', background: 'var(--color-forest-light)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-forest-border)' }}>
+            <div style={{ textAlign: 'center', marginTop: '2rem', padding: '1rem', background: 'rgba(59, 139, 212, 0.03)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-accent-blue-border)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem' }}>
-                <span style={{ fontWeight: 600, color: 'var(--color-forest-dark)' }}>Direct Encrypted P2P Connection</span>
-                <span className="badge badge-forest">🔒 DTLS Encrypted</span>
+                <span style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: '0.9rem' }}>Direct Encrypted P2P Connection</span>
+                <span className="badge" style={{ background: 'rgba(59, 139, 212, 0.1)', borderColor: 'var(--color-accent-blue-border)', color: 'var(--color-accent-blue)', fontSize: '0.7rem' }}>🔒 DTLS Encrypted</span>
               </div>
-              <p style={{ fontSize: '0.85rem', margin: '0.5rem 0 0', color: 'var(--color-bark-light)' }}>
+              <p style={{ fontSize: '0.8rem', margin: '0.5rem 0 0', color: 'var(--color-text-muted)' }}>
                 Files flow directly between browsers — the signaling server is not involved in data transfer
               </p>
             </div>
@@ -175,10 +175,10 @@ const HowItWorksPage = () => {
         </div>
       </section>
 
-      {/* ═══ Section 3: Step by Step ═══ */}
-      <section className="section" style={{ background: 'white' }}>
+      {/* ═══ Section 3: Step by Step (Clean indexes, no decorative badges) ═══ */}
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
-          <h2 style={{ marginBottom: '2rem', textAlign: 'center' }}>What happens when you share a file on FileDrift</h2>
+          <h2 style={{ marginBottom: '2.5rem', textAlign: 'center', color: 'var(--color-text-primary)' }}>What happens when you share a file on FileDrift</h2>
 
           {[
             {
@@ -195,7 +195,7 @@ const HowItWorksPage = () => {
             },
             {
               step: '4', title: 'Browsers connect directly via WebRTC',
-              detail: 'Using STUN servers, both browsers discover their public network addresses. They establish a direct peer-to-peer connection with DTLS encryption. If a direct connection isn\'t possible (strict firewalls), a TURN relay is used — but the relay still can\'t decrypt the data.',
+              detail: 'Using STUN servers, both browsers discover their public network addresses. They establish a direct peer-to-peer connection with DTLS encryption. If a direct connection isn\'t possible (due to strict firewalls), a TURN relay is used — but the relay still can\'t decrypt the data.',
             },
             {
               step: '5', title: 'File transfers through the encrypted channel',
@@ -208,16 +208,18 @@ const HowItWorksPage = () => {
           ].map((item, i) => (
             <motion.div
               key={item.step}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -10 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.08, duration: 0.4 }}
-              style={{ display: 'flex', gap: '1.25rem', marginBottom: '2rem', alignItems: 'flex-start' }}
+              transition={{ delay: i * 0.05, duration: 0.4 }}
+              style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', alignItems: 'flex-start' }}
             >
-              <div className="step-number" style={{ marginTop: '4px' }}>{item.step}</div>
+              <div className="font-mono text-sm" style={{ color: 'var(--color-accent-blue)', marginTop: '4px', flexShrink: 0, width: '32px' }}>
+                [{item.step}]
+              </div>
               <div>
-                <h3 style={{ marginBottom: '0.5rem', fontSize: '1.15rem' }}>{item.title}</h3>
-                <p style={{ fontSize: '0.95rem', lineHeight: 1.7 }}>{item.detail}</p>
+                <h3 style={{ marginBottom: '0.4rem', fontSize: '1.1rem', color: 'var(--color-text-primary)' }}>{item.title}</h3>
+                <p style={{ fontSize: '0.92rem', lineHeight: 1.6, color: 'var(--color-text-muted)' }}>{item.detail}</p>
               </div>
             </motion.div>
           ))}
@@ -227,45 +229,45 @@ const HowItWorksPage = () => {
       {/* ═══ Section 4: Why P2P is Faster ═══ */}
       <section className="section">
         <div className="container-narrow">
-          <h2 style={{ marginBottom: '1rem' }}>Why P2P is faster than cloud upload</h2>
-          <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
-            <strong>Cloud-based file sharing doubles the transfer time.</strong> Your file uploads to a server (limited by your upload speed), then the recipient downloads it (limited by their download speed). With P2P, the file only travels once — directly from you to them.
+          <h2 style={{ marginBottom: '1rem', color: 'var(--color-text-primary)' }}>Why P2P is faster than cloud upload</h2>
+          <p style={{ marginBottom: '1.5rem', lineHeight: 1.7, color: 'var(--color-text-muted)' }}>
+            <strong style={{ color: 'var(--color-text-primary)' }}>Cloud-based file sharing doubles the transfer time.</strong> Your file uploads to a server (limited by your upload speed), then the recipient downloads it (limited by their download speed). With P2P, the file only travels once — directly from you to them.
           </p>
-          <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
+          <p style={{ marginBottom: '1.5rem', lineHeight: 1.7, color: 'var(--color-text-muted)' }}>
             The speed advantage is even more dramatic on local networks. When both devices are on the same WiFi, FileDrift's WebRTC connection routes data through the local network — bypassing the internet entirely. A 1GB file can transfer in under 10 seconds.
           </p>
-          <div className="card-flat" style={{ background: 'var(--color-forest-light)', borderColor: 'var(--color-forest-border)' }}>
-            <p style={{ fontWeight: 600, color: 'var(--color-forest-dark)', margin: 0 }}>
-              💡 Same-network transfers are the killer feature. If you're sending files between your phone and laptop on the same WiFi, P2P is 10-100x faster than any cloud service.
+          <div className="card-flat" style={{ border: '1px solid var(--color-accent-blue-border)', background: 'rgba(59, 139, 212, 0.02)' }}>
+            <p style={{ fontWeight: 500, color: 'var(--color-accent-blue)', margin: 0, fontSize: '0.9rem' }}>
+              💡 Same-network transfers are the signature feature. If you're sending files between your phone and laptop on the same WiFi, P2P is 10-100x faster than any cloud service.
             </p>
           </div>
         </div>
       </section>
 
       {/* ═══ Section 5: Security ═══ */}
-      <section className="section" style={{ background: 'white' }}>
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
-          <h2 style={{ marginBottom: '1rem' }}>How DTLS encryption protects your files</h2>
-          <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
-            <strong>Every WebRTC connection is encrypted by default using DTLS (Datagram Transport Layer Security).</strong> This is not optional — encryption is mandatory in the WebRTC specification. Here's what that means for your files:
+          <h2 style={{ marginBottom: '1rem', color: 'var(--color-text-primary)' }}>How DTLS encryption protects your files</h2>
+          <p style={{ marginBottom: '1.5rem', lineHeight: 1.7, color: 'var(--color-text-muted)' }}>
+            <strong style={{ color: 'var(--color-text-primary)' }}>Every WebRTC connection is encrypted by default using DTLS (Datagram Transport Layer Security).</strong> This is not optional — encryption is mandatory in the WebRTC specification. Here's what that means for your files:
           </p>
-          <ul style={{ paddingLeft: '1.5rem', color: 'var(--color-bark-light)' }}>
-            <li style={{ marginBottom: '0.75rem', lineHeight: 1.7 }}>
-              <strong style={{ color: 'var(--color-bark)' }}>Encryption keys are generated in-browser</strong> — they never leave your device. FileDrift's servers don't have access to them.
+          <ul style={{ paddingLeft: '1.25rem', color: 'var(--color-text-muted)' }}>
+            <li style={{ marginBottom: '0.75rem', lineHeight: 1.6 }}>
+              <strong style={{ color: 'var(--color-text-primary)' }}>Encryption keys are generated in-browser</strong> — they never leave your device. FileDrift's servers don't have access to them.
             </li>
-            <li style={{ marginBottom: '0.75rem', lineHeight: 1.7 }}>
-              <strong style={{ color: 'var(--color-bark)' }}>Data is encrypted before it leaves your browser</strong> — each chunk is encrypted using the session keys before transmission.
+            <li style={{ marginBottom: '0.75rem', lineHeight: 1.6 }}>
+              <strong style={{ color: 'var(--color-text-primary)' }}>Data is encrypted before it leaves your browser</strong> — each chunk is encrypted using the session keys before transmission.
             </li>
-            <li style={{ marginBottom: '0.75rem', lineHeight: 1.7 }}>
-              <strong style={{ color: 'var(--color-bark)' }}>Even TURN relays can't read the data</strong> — if the connection goes through a relay, the relay only sees encrypted bytes.
+            <li style={{ marginBottom: '0.75rem', lineHeight: 1.6 }}>
+              <strong style={{ color: 'var(--color-text-primary)' }}>Even TURN relays can't read the data</strong> — if the connection goes through a relay, the relay only sees encrypted bytes.
             </li>
-            <li style={{ lineHeight: 1.7 }}>
-              <strong style={{ color: 'var(--color-bark)' }}>No data is stored after transfer</strong> — once the connection closes, there's no record of what was sent.
+            <li style={{ lineHeight: 1.6 }}>
+              <strong style={{ color: 'var(--color-text-primary)' }}>No data is stored after transfer</strong> — once the connection closes, there's no record of what was sent.
             </li>
           </ul>
-          <div style={{ marginTop: '1.5rem' }}>
+          <div style={{ marginTop: '1.75rem' }}>
             <Link to="/security" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
-              Read Our Full Security Documentation →
+              Read Our Security Documentation →
             </Link>
           </div>
         </div>
@@ -275,15 +277,15 @@ const HowItWorksPage = () => {
       <section className="section">
         <div className="container">
           <div className="text-center" style={{ marginBottom: '2rem' }}>
-            <h2>Explore FileDrift</h2>
-            <p style={{ margin: '0.5rem auto 0' }}>
+            <h2 style={{ color: 'var(--color-text-primary)' }}>Explore FileDrift</h2>
+            <p style={{ margin: '0.5rem auto 0', color: 'var(--color-text-muted)' }}>
               Learn more about specific features and use cases
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-8">
             <div>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--color-bark-light)' }}>
+              <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--color-text-muted)', fontFamily: 'var(--font-heading)' }}>
                 Use Cases
               </h3>
               <InternalLinks
@@ -297,7 +299,7 @@ const HowItWorksPage = () => {
               />
             </div>
             <div>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--color-bark-light)' }}>
+              <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--color-text-muted)', fontFamily: 'var(--font-heading)' }}>
                 Features
               </h3>
               <InternalLinks
@@ -314,12 +316,12 @@ const HowItWorksPage = () => {
       </section>
 
       {/* ═══ CTA ═══ */}
-      <section className="section-sm" style={{ background: 'var(--color-bark)', color: 'var(--color-parchment)' }}>
+      <section className="section-sm" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}>
         <div className="container text-center">
-          <h2 style={{ color: 'var(--color-parchment)', marginBottom: '1rem' }}>
+          <h2 style={{ color: 'var(--color-text-primary)', marginBottom: '1rem' }}>
             Try it yourself
           </h2>
-          <p style={{ color: 'rgba(253,246,227,0.7)', marginBottom: '1.5rem' }}>
+          <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.5rem' }}>
             No signup, no download. Just open and start transferring.
           </p>
           <Link to="/" className="btn btn-primary btn-lg" style={{ textDecoration: 'none' }}>

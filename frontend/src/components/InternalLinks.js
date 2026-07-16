@@ -7,9 +7,9 @@ const InternalLinks = ({ links, title = "Learn More" }) => {
       {title && (
         <h3 style={{
           fontFamily: 'var(--font-heading)',
-          fontSize: '1.3rem',
+          fontSize: '1.25rem',
           marginBottom: '1.25rem',
-          color: 'var(--color-bark)',
+          color: 'var(--color-text-primary)',
         }}>
           {title}
         </h3>
@@ -26,23 +26,23 @@ const InternalLinks = ({ links, title = "Learn More" }) => {
                 width: '36px',
                 height: '36px',
                 borderRadius: 'var(--radius-sm)',
-                background: 'var(--color-forest-light)',
-                border: '1px solid var(--color-forest-border)',
+                background: 'rgba(59, 139, 212, 0.08)',
+                border: '1px solid var(--color-accent-blue-border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
-                color: 'var(--color-forest-dark)',
+                color: 'var(--color-accent-blue)',
               }}
             >
               {link.icon || '→'}
             </div>
             <div>
-              <div style={{ fontWeight: '600', fontSize: '0.95rem', color: 'var(--color-bark)' }}>
+              <div style={{ fontWeight: '600', fontSize: '0.95rem', color: 'var(--color-text-primary)' }}>
                 {link.label}
               </div>
               {link.description && (
-                <div style={{ fontSize: '0.8rem', color: 'var(--color-bark-light)', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '2px' }}>
                   {link.description}
                 </div>
               )}

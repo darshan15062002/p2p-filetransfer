@@ -35,12 +35,12 @@ const ComparisonPage = () => {
       {/* Hero */}
       <section className="section" style={{ paddingBottom: '2rem' }}>
         <div className="container-narrow text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="badge badge-gold" style={{ marginBottom: '1.25rem', display: 'inline-flex' }}>
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
+            <span className="badge" style={{ marginBottom: '1.25rem', display: 'inline-flex' }}>
               Comparison
             </span>
-            <h1>{data.title}</h1>
-            <p style={{ fontSize: '1.1rem', margin: '1rem auto 0', maxWidth: '600px' }}>
+            <h1 style={{ color: 'var(--color-text-primary)' }}>{data.title}</h1>
+            <p style={{ fontSize: '1.1rem', margin: '1rem auto 0', maxWidth: '600px', color: 'var(--color-text-muted)' }}>
               {data.heroSubtitle}
             </p>
           </motion.div>
@@ -48,14 +48,14 @@ const ComparisonPage = () => {
       </section>
 
       {/* Comparison Table */}
-      <section className="section-sm" style={{ background: 'white' }}>
+      <section className="section-sm" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>Feature comparison</h2>
+            <h2 style={{ textAlign: 'center', marginBottom: '2rem', color: 'var(--color-text-primary)' }}>Feature comparison</h2>
             <ComparisonTable headers={data.headers} rows={data.rows} highlightCol={1} />
           </motion.div>
         </div>
@@ -67,22 +67,22 @@ const ComparisonPage = () => {
           <div className="grid md:grid-cols-2 gap-8">
             {/* FileDrift Pros */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -15 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '1.25rem' }}>
-                <span style={{ color: 'var(--color-forest)' }}>✓</span> Where FileDrift wins
+              <h2 style={{ fontSize: '1.25rem', marginBottom: '1.25rem', color: 'var(--color-text-primary)' }}>
+                <span style={{ color: 'var(--color-accent-blue)' }}>✓</span> Where FileDrift wins
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {data.prosFileDrift.map((pro, i) => (
                   <div
                     key={i}
                     className="card-flat"
-                    style={{ background: 'var(--color-forest-light)', borderColor: 'var(--color-forest-border)' }}
+                    style={{ background: 'rgba(59, 139, 212, 0.02)', borderColor: 'var(--color-accent-blue-border)' }}
                   >
-                    <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--color-bark)' }}>
-                      <span style={{ color: 'var(--color-forest)', marginRight: '0.5rem' }}>✓</span>
+                    <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
+                      <span style={{ color: 'var(--color-accent-blue)', marginRight: '0.5rem', fontWeight: 600 }}>✓</span>
                       {pro}
                     </p>
                   </div>
@@ -92,18 +92,18 @@ const ComparisonPage = () => {
 
             {/* Competitor Pros */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 15 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 style={{ fontSize: '1.4rem', marginBottom: '1.25rem' }}>
-                <span style={{ color: 'var(--color-amber)' }}>★</span> Where {data.name} wins
+              <h2 style={{ fontSize: '1.25rem', marginBottom: '1.25rem', color: 'var(--color-text-primary)' }}>
+                <span style={{ color: 'var(--color-text-dimmed)' }}>★</span> Where {data.name} wins
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {data.prosCompetitor.map((pro, i) => (
                   <div key={i} className="card-flat">
-                    <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--color-bark)' }}>
-                      <span style={{ color: 'var(--color-amber)', marginRight: '0.5rem' }}>★</span>
+                    <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
+                      <span style={{ color: 'var(--color-text-dimmed)', marginRight: '0.5rem' }}>★</span>
                       {pro}
                     </p>
                   </div>
@@ -115,10 +115,10 @@ const ComparisonPage = () => {
       </section>
 
       {/* Verdict */}
-      <section className="section-sm" style={{ background: 'white' }}>
+      <section className="section-sm" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
-          <h2 style={{ marginBottom: '1rem' }}>The verdict</h2>
-          <p style={{ fontSize: '1.05rem', lineHeight: 1.8 }}>{data.verdict}</p>
+          <h2 style={{ marginBottom: '1rem', color: 'var(--color-text-primary)' }}>The verdict</h2>
+          <p style={{ fontSize: '1rem', lineHeight: 1.7, color: 'var(--color-text-muted)' }}>{data.verdict}</p>
 
           <div style={{ marginTop: '2rem', display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
             <Link to="/" className="btn btn-primary" style={{ textDecoration: 'none' }}>
@@ -134,7 +134,7 @@ const ComparisonPage = () => {
       {/* FAQ */}
       <section className="section">
         <div className="container-narrow">
-          <h2 style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
+          <h2 style={{ marginBottom: '1.5rem', textAlign: 'center', color: 'var(--color-text-primary)' }}>
             FileDrift vs {data.name} — Common questions
           </h2>
           <FAQAccordion items={data.faqs} />
@@ -142,7 +142,7 @@ const ComparisonPage = () => {
       </section>
 
       {/* Internal Links */}
-      <section className="section" style={{ background: 'white' }}>
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
           <InternalLinks
             title="Related Pages"

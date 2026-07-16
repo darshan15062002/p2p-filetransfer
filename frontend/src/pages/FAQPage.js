@@ -29,9 +29,9 @@ const FAQPage = () => {
       {/* Hero */}
       <section className="section" style={{ paddingBottom: '2rem' }}>
         <div className="container-narrow text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <h1>Frequently Asked Questions</h1>
-            <p style={{ fontSize: '1.1rem', margin: '1rem auto 0', maxWidth: '550px' }}>
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
+            <h1 style={{ color: 'var(--color-text-primary)' }}>Frequently Asked Questions</h1>
+            <p style={{ fontSize: '1.1rem', margin: '1rem auto 0', maxWidth: '550px', color: 'var(--color-text-muted)' }}>
               Everything you need to know about FileDrift, peer-to-peer file sharing, and WebRTC.
             </p>
           </motion.div>
@@ -39,7 +39,7 @@ const FAQPage = () => {
       </section>
 
       {/* FAQ List */}
-      <section className="section" style={{ background: 'white', paddingTop: '2rem' }}>
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)', paddingTop: '2rem' }}>
         <div className="container-narrow">
           <FAQAccordion items={faqItems} />
         </div>
@@ -48,8 +48,8 @@ const FAQPage = () => {
       {/* Still have questions? */}
       <section className="section">
         <div className="container-narrow text-center">
-          <h2 style={{ marginBottom: '1rem' }}>Still have questions?</h2>
-          <p style={{ marginBottom: '1.5rem' }}>
+          <h2 style={{ marginBottom: '1rem', color: 'var(--color-text-primary)' }}>Still have questions?</h2>
+          <p style={{ marginBottom: '1.5rem', color: 'var(--color-text-muted)' }}>
             Check out our detailed guides and documentation:
           </p>
           <InternalLinks
@@ -64,12 +64,12 @@ const FAQPage = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-sm" style={{ background: 'var(--color-bark)', color: 'var(--color-parchment)' }}>
+      <section className="section-sm" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}>
         <div className="container text-center">
-          <h2 style={{ color: 'var(--color-parchment)', marginBottom: '1rem' }}>
+          <h2 style={{ color: 'var(--color-text-primary)', marginBottom: '1rem' }}>
             Ready to try it?
           </h2>
-          <p style={{ color: 'rgba(253,246,227,0.7)', marginBottom: '1.5rem' }}>
+          <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.5rem' }}>
             No signup needed. Just open and start sharing.
           </p>
           <Link to="/" className="btn btn-primary btn-lg" style={{ textDecoration: 'none' }}>

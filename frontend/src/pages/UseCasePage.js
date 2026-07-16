@@ -22,12 +22,12 @@ const UseCasePage = () => {
       {/* Hero */}
       <section className="section" style={{ paddingBottom: '2rem' }}>
         <div className="container-narrow">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="badge badge-forest" style={{ marginBottom: '1.25rem', display: 'inline-flex' }}>
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
+            <span className="badge" style={{ marginBottom: '1.25rem', display: 'inline-flex' }}>
               Use Case
             </span>
-            <h1>{data.h1}</h1>
-            <p style={{ fontSize: '1.1rem', margin: '1rem 0 0', lineHeight: 1.8 }}>
+            <h1 style={{ color: 'var(--color-text-primary)' }}>{data.h1}</h1>
+            <p style={{ fontSize: '1.1rem', margin: '1rem 0 0', lineHeight: 1.7, color: 'var(--color-text-muted)' }}>
               {data.firstParagraph}
             </p>
           </motion.div>
@@ -40,10 +40,10 @@ const UseCasePage = () => {
           <div className="trust-bar">
             {data.stats.map((stat) => (
               <div key={stat.label} className="text-center" style={{ padding: '0 1rem' }}>
-                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.5rem', fontWeight: 700, color: 'var(--color-forest)' }}>
+                <div className="font-mono" style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--color-accent-blue)' }}>
                   {stat.value}
                 </div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--color-bark-light)', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '0.25rem' }}>
                   {stat.label}
                 </div>
               </div>
@@ -53,40 +53,42 @@ const UseCasePage = () => {
       </section>
 
       {/* Problem */}
-      <section className="section" style={{ background: 'white' }}>
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
-          <h2 style={{ marginBottom: '1rem' }}>The problem</h2>
-          <p style={{ lineHeight: 1.8 }}>{data.problem}</p>
+          <h2 style={{ marginBottom: '1rem', color: 'var(--color-text-primary)' }}>The problem</h2>
+          <p style={{ lineHeight: 1.7, color: 'var(--color-text-muted)' }}>{data.problem}</p>
         </div>
       </section>
 
       {/* Solution */}
       <section className="section">
         <div className="container-narrow">
-          <h2 style={{ marginBottom: '1rem' }}>
+          <h2 style={{ marginBottom: '1rem', color: 'var(--color-text-primary)' }}>
             The FileDrift solution
           </h2>
-          <p style={{ lineHeight: 1.8 }}>{data.solution}</p>
+          <p style={{ lineHeight: 1.7, color: 'var(--color-text-muted)' }}>{data.solution}</p>
         </div>
       </section>
 
-      {/* Steps */}
-      <section className="section" style={{ background: 'white' }}>
+      {/* Steps (using [1] index style) */}
+      <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
-          <h2 style={{ marginBottom: '2rem', textAlign: 'center' }}>How to do it</h2>
+          <h2 style={{ marginBottom: '2rem', textAlign: 'center', color: 'var(--color-text-primary)' }}>How to do it</h2>
           {data.steps.map((step, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: -15 }}
+              initial={{ opacity: 0, x: -10 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              style={{ display: 'flex', gap: '1.25rem', marginBottom: '1.75rem', alignItems: 'flex-start' }}
+              transition={{ delay: i * 0.08 }}
+              style={{ display: 'flex', gap: '1rem', marginBottom: '1.75rem', alignItems: 'flex-start' }}
             >
-              <div className="step-number">{i + 1}</div>
+              <div className="font-mono text-sm" style={{ color: 'var(--color-accent-blue)', marginTop: '4px', flexShrink: 0, width: '32px' }}>
+                [{i + 1}]
+              </div>
               <div>
-                <h3 style={{ marginBottom: '0.4rem', fontSize: '1.1rem' }}>{step.title}</h3>
-                <p style={{ fontSize: '0.95rem', lineHeight: 1.7, margin: 0 }}>{step.description}</p>
+                <h3 style={{ marginBottom: '0.4rem', fontSize: '1.1rem', color: 'var(--color-text-primary)' }}>{step.title}</h3>
+                <p style={{ fontSize: '0.92rem', lineHeight: 1.6, margin: 0, color: 'var(--color-text-muted)' }}>{step.description}</p>
               </div>
             </motion.div>
           ))}
@@ -110,12 +112,12 @@ const UseCasePage = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-sm" style={{ background: 'var(--color-bark)', color: 'var(--color-parchment)' }}>
+      <section className="section-sm" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}>
         <div className="container text-center">
-          <h2 style={{ color: 'var(--color-parchment)', marginBottom: '1rem' }}>
+          <h2 style={{ color: 'var(--color-text-primary)', marginBottom: '1rem' }}>
             Ready to try it?
           </h2>
-          <p style={{ color: 'rgba(253,246,227,0.7)', marginBottom: '1.5rem' }}>
+          <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.5rem' }}>
             No signup. No upload. No limits.
           </p>
           <Link to="/" className="btn btn-primary btn-lg" style={{ textDecoration: 'none' }}>
